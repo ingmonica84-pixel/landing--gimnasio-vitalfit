@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VitalFit Control - Gimnasio y Plataforma Fitness</title>
+    <style>
+        /* ==========================================================================
+           1. VARIABLES Y CONFIGURACIÓN BASE
+           ========================================================================== */
+        :root {
+            --bg-dark: #111827;
+            --primary-neon: #39A900;
+            --text-white: #FFFFFF;
+            --bg-light: #F3F4F6;
+            --text-muted: #9CA3AF;
+            --card-bg: #1F2937;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            line-height: 1.6;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 0;
+        }
+
+        /* ==========================================================================
+           2. ENCABEZADO Y NAVEGACIÓN
+           ========================================================================== */
+        header {
+            background-color: rgba(17, 24, 39, 0.95);
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            border-bottom: 2px solid var(--primary-neon);
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--primary-neon);
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 1.5rem;
+        }
+
+        .nav-menu a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-neon);
+        }
+
+        /* ==========================================================================
+           3. SECCIÓN HERO (PRINCIPAL)
+           ========================================================================== */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(17, 24, 39, 0.85), rgba(17, 24, 39, 0.95)), 
+                        radial-gradient(circle at center, rgba(57, 169, 0, 0.15) 0%, transparent 70%);
+            padding-top: 80px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 0 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .hero h1 span {
+            color: var(--primary-neon);
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--primary-neon);
+            color: var(--bg-dark);
+            padding: 0.8rem 2rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 20px rgba(57, 169, 0, 0.4);
+        }
+
+        /* ==========================================================================
+           4. SECCIÓN SERVICIOS (TARJETAS)
+           ========================================================================== */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            text-transform: uppercase;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: var(--primary-neon);
+            margin: 0.5rem auto 0;
+        }
+
+        .grid-services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background-color: var(--card-bg);
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-neon);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--primary-neon);
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .service-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ==========================================================================
+           5. SECCIÓN PLANES DE MEMBRESÍA
+           ========================================================================== */
+        .bg-alternative {
+            background-color: #1a222f;
+        }
+
+        .grid-plans {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .plan-card {
+            background-color: var(--bg-dark);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+            position: relative;
+            border: 2px solid transparent;
+        }
+
+        .plan-card.featured {
+            border-color: var(--primary-neon);
+            transform: scale(1.03);
+            background-color: rgba(31, 41, 55, 0.8);
+        }
+
+        .plan-tag {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: var(--primary-neon);
+            color: var(--bg-dark);
+            padding: 0.25rem 1rem;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            border-radius: 20px;
+        }
+
+        .plan-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--primary-neon);
+            margin-bottom: 1.5rem;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+        }
+
+        .plan-features {
+            list-style: none;
+            margin-bottom: 2rem;
+            text-align: left;
+            padding-left: 1rem;
+        }
+
+        .plan-features li {
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            position: relative;
+        }
+
+        .plan-features li::before {
+            content: "✓";
+            color: var(--primary-neon);
+            font-weight: bold;
+            display: inline-block;
+            width: 1.5rem;
+        }
+
+        /* ==========================================================================
+           6. SECCIÓN FORMULARIO DE CONTACTO
+           ========================================================================== */
+        .form-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background-color: var(--card-bg);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            background-color: var(--bg-dark);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: var(--text-white);
+            border-radius: 4px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            border-color: var(--primary-neon);
+        }
+
+        .btn-submit {
+            width: 100%;
+            background-color: var(--primary-neon);
+            color: var(--bg-dark);
+            border: none;
+            padding: 1rem;
+            font-size: 1rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, opacity 0.3s ease;
+        }
+
+        .btn-submit:hover {
+            opacity: 0.9;
+        }
+
+        /* Mensaje de éxito interactivo */
+        .response-message {
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 4px;
+            background-color: rgba(57, 169, 0, 0.2);
+            border: 1px solid var(--primary-neon);
+            color: var(--text-white);
+            text-align: center;
+            font-weight: 500;
+            display: none; /* Oculto por defecto */
+        }
+
+        /* ==========================================================================
+           7. PIE DE PÁGINA (FOOTER)
+           ========================================================================== */
+        footer {
+            background-color: #0b0f19;
+            color: var(--text-muted);
+            padding: 3rem 0 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            font-size: 0.9rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-info h4 {
+            color: var(--text-white);
+            text-transform: uppercase;
+            margin-bottom: 1rem;
+        }
+
+        .footer-info p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* ==========================================================================
+           8. RESPONSIVE DESIGN (MEDIA QUERIES)
+           ========================================================================== */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                gap: 1rem;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .plan-card.featured {
+                transform: scale(1);
+            }
+            
+            .container {
+                padding: 2.5rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav class="nav-container">
+            <div class="logo">VitalFit <span>Control</span></div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#servicios">Servicios</a></li>
+                <li><a href="#planes">Planes</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>Entrena, controla tu progreso y reserva tus clases desde <span>una sola plataforma</span></h1>
+            <p style="color: var(--text-muted); margin-bottom: 2rem; font-size: 1.1rem;">
+                La fusión perfecta entre la tecnología y el alto rendimiento deportivo. Gestiona tu vida fitness de forma inteligente.
+            </p>
+            <a href="#contacto" class="btn-cta">Comenzar Ahora</a>
+        </div>
+    </section>
+
+    <section id="servicios" class="container">
+        <h2 class="section-title">Nuestros Servicios</h2>
+        <div class="grid-services">
+            <article class="service-card">
+                <div class="service-icon">💳</div>
+                <h3>Membresías Inteligentes</h3>
+                <p>Acceso ilimitado y automatizado mediante control de asistencia biométrico y digital. Sin filas ni complicaciones.</p>
+            </article>
+            <article class="service-card">
+                <div class="service-icon">📋</div>
+                <h3>Rutinas Personalizadas</h3>
+                <p>Planes de entrenamiento adaptados a tus objetivos con seguimiento digital de tu evolución física y cargas de peso.</p>
+            </article>
+            <article class="service-card">
+                <div class="service-icon">📅</div>
+                <h3>Reservas de Clases</h3>
+                <p>Asegura tu cupo en tiempo real para Crossfit, Spinning, Yoga y más, gestionando tu agenda desde la plataforma.</p>
+            </article>
+        </div>
+    </section>
+
+    <section id="planes" class="bg-alternative">
+        <div class="container">
+            <h2 class="section-title">Planes de Membresía</h2>
+            <div class="grid-plans">
+                <div class="plan-card">
+                    <h3>Básico</h3>
+                    <div class="plan-price">$50.000 <span>/ mes</span></div>
+                    <ul class="plan-features">
+                        <li>Acceso a zona de musculación</li>
+                        <li>Control de asistencia digital</li>
+                        <li>2 reservas de clases al mes</li>
+                    </ul>
+                    <a href="#contacto" class="btn-cta" style="font-size: 0.9rem; padding: 0.6rem 1.5rem;">Elegir</a>
+                </div>
+                <div class="plan-card featured">
+                    <div class="plan-tag">Más Popular</div>
+                    <h3>Premium</h3>
+                    <div class="plan-price">$85.000 <span>/ mes</span></div>
+                    <ul class="plan-features">
+                        <li>Acceso ilimitado a sedes</li>
+                        <li>Rutinas personalizadas mensuales</li>
+                        <li>Reservas de clases ilimitadas</li>
+                        <li>Evaluación física tecnológica</li>
+                    </ul>
+                    <a href="#contacto" class="btn-cta" style="font-size: 0.9rem; padding: 0.6rem 1.5rem;">Elegir</a>
+                </div>
+                <div class="plan-card">
+                    <h3>Familiar</h3>
+                    <div class="plan-price">$140.000 <span>/ mes</span></div>
+                    <ul class="plan-features">
+                        <li>Acceso para 3 personas</li>
+                        <li>Membresía unificada</li>
+                        <li>Todos los beneficios básicos</li>
+                        <li>Descuento en eventos especiales</li>
+                    </ul>
+                    <a href="#contacto" class="btn-cta" style="font-size: 0.9rem; padding: 0.6rem 1.5rem;">Elegir</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="container">
+        <h2 class="section-title">Solicita Información</h2>
+        <div class="form-wrapper">
+            <form id="fitnessForm">
+                <div class="form-group">
+                    <label for="username">Nombre Completo</label>
+                    <input type="text" id="username" class="form-control" placeholder="Ej. Juan Pérez">
+                </div>
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" class="form-control" placeholder="Ej. juan@correo.com">
+                </div>
+                <div class="form-group">
+                    <label for="planSelect">Plan de Interés</label>
+                    <select id="planSelect" class="form-control">
+                        <option value="Basico">Plan Básico</option>
+                        <option value="Premium" selected>Plan Premium</option>
+                        <option value="Familiar">Plan Familiar</option>
+                    </select>
+                </div>
+                <button type="submit" id="btnSubmit" class="btn-submit">Enviar Solicitud</button>
+            </form>
+            
+            <div id="successMessage" class="response-message"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container" style="padding: 0 0 2rem 0;">
+            <div class="footer-grid">
+                <div class="footer-info">
+                    <h4 style="color: var(--primary-neon);">VitalFit Control</h4>
+                    <p>Transformando el entrenamiento físico a través de la gestión tecnológica.</p>
+                </div>
+                <div class="footer-info">
+                    <h4>Contacto</h4>
+                    <p>📍 Dirección: Av. Tecnológica #12-34, Bogotá, Colombia</p>
+                    <p>📞 Teléfono: +57 (601) 555-0199</p>
+                    <p>✉️ Email: soporte@vitalfitcontrol.com</p>
+                </div>
+                <div class="footer-info">
+                    <h4>Horarios</h4>
+                    <p>Lunes a Viernes: 5:00 AM - 10:00 PM</p>
+                    <p>Sábados y Domingos: 6:00 AM - 4:00 PM</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 VitalFit Control. Proyecto Académico de Software. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Esperamos a que el DOM esté completamente cargado
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // Selección de elementos del DOM
+            const form = document.getElementById('fitnessForm');
+            const usernameInput = document.getElementById('username');
+            const emailInput = document.getElementById('email');
+            const successMessage = document.getElementById('successMessage');
+
+            // Manejador del evento de envío (Submit)
+            form.addEventListener('submit', (event) => {
+                // Evitamos el comportamiento por defecto del formulario (recargar la página)
+                event.preventDefault();
+
+                // Captura y limpieza de valores (eliminando espacios en blanco extras)
+                const usernameValue = usernameInput.value.trim();
+                const emailValue = emailInput.value.trim();
+
+                // Validación de campos vacíos
+                if (usernameValue === "" || emailValue === "") {
+                    alert("Por favor, completa los campos de Nombre y Correo Electrónico antes de continuar.");
+                    
+                    // Ocultamos el mensaje en pantalla si existía un envío exitoso previo
+                    successMessage.style.display = "none";
+                    return; 
+                }
+
+                // Si la validación es correcta, construimos y mostramos el mensaje de éxito
+                successMessage.textContent = `¡Solicitud enviada correctamente, ${usernameValue}! Un asesor se comunicará contigo.`;
+                successMessage.style.display = "block";
+
+                // Limpieza opcional de los campos del formulario tras el éxito
+                form.reset();
+            });
+        });
+    </script>
+</body>
+</html>
